@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroLens | Precision Agriculture AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <nav class="navbar">
+        <div class="logo">AGRO<span>LENS</span></div>
+        <div class="nav-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#analysis">Analysis</a>
+            <a href="#anomalies">Anomalies</a>
+            <a href="login.html" style="color: #e74c3c;">Sign Out</a>
+        </div>
+        <button class="cta-btn">Connect Sensors</button>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <h1>Revolutionizing <br><span class="gradient-text">Precision Agriculture</span></h1>
+                <p>AI-powered spatiotemporal clustering for unsupervised crop yield phenotype delineation.</p>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <span class="stat-val">10k</span>
+                        <span class="stat-label">Data Points</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-val">98%</span>
+                        <span class="stat-label">Clustering Accuracy</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-val">200</span>
+                        <span class="stat-label">Anomalies Detected</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="agrolens_hero.png" alt="AgroLens Hero">
+            </div>
+        </header>
+
+        <section id="dashboard" class="dashboard-grid">
+            <!-- Soil Analysis Card -->
+            <div class="card glass soil-analysis">
+                <h3>Soil Health Index</h3>
+                <div class="chart-container">
+                    <canvas id="soilChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Cluster Overview Card -->
+            <div class="card glass cluster-map">
+                <h3>Phenotype Mapping</h3>
+                <div class="cluster-grid">
+                    <div class="cluster-item zone-0" onclick="showDetails(0)">
+                        <h4>Zone 0</h4>
+                        <p>Arid Stress</p>
+                        <div class="tag warning">Attention Required</div>
+                    </div>
+                    <div class="cluster-item zone-1" onclick="showDetails(1)">
+                        <h4>Zone 1</h4>
+                        <p>Lush Growth</p>
+                        <div class="tag success">Optimal</div>
+                    </div>
+                    <div class="cluster-item zone-2" onclick="showDetails(2)">
+                        <h4>Zone 2</h4>
+                        <p>Balanced</p>
+                        <div class="tag info">Stable</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Field Recommendations -->
+            <div class="card glass recommendations" id="details-panel">
+                <h3>Real-time Recommendation</h3>
+                <div id="rec-content">
+                    <p class="placeholder-text">Select a zone to view AI recommendations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="anomalies" class="anomaly-section">
+            <div class="section-header">
+                <h2>Anomaly Detection <span class="badge">Isolation Forest</span></h2>
+                <p>Detecting environmental outliers before they impact your yield.</p>
+            </div>
+            <div class="anomaly-list" id="anomaly-container">
+                <!-- Anomalies will be populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 AgroLens AI. Precision Agriculture redefined.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

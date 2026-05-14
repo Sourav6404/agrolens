@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AgroLens AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .login-container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            padding: 50px;
+        }
+        .login-card h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-family: 'Outfit';
+        }
+        .login-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .back-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.2;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="login-container">
+        <div class="back-glow"></div>
+        <div class="card glass login-card">
+            <div class="logo" style="margin-bottom: 30px;">AGRO<span>LENS</span></div>
+            <h2>Welcome Back</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Enter your credentials to access the AI dashboard.</p>
+            
+            <form action="index.html" method="GET">
+                <div class="input-group">
+                    <label>Station ID</label>
+                    <input type="text" placeholder="e.g. AGRO-2026-X" required>
+                </div>
+                <div class="input-group">
+                    <label>Access Key</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="cta-btn login-btn">Initialize System</button>
+            </form>
+            
+            <p style="margin-top: 25px; font-size: 0.85rem; color: var(--text-muted);">
+                Authorized personnel only. <br>
+                <a href="#" style="color: var(--primary); text-decoration: none;">Forgot Key?</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

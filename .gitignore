@@ -1,0 +1,7 @@
+# Large files
+*.pptx
+*.docx
+*.pdf
+
+# Jupyter
+.ipynb_checkpoints/
